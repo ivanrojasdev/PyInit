@@ -1,0 +1,81 @@
+{
+  "name": "pyinit",
+  "displayName": "PyInit",
+  "description": "Automatically generate Python package __init__.py files.",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.150.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "pyinit.generate",
+        "title": "PyInit: Generate __init__.py"
+      },
+      {
+        "command": "pyinit.acceptUpdate",
+        "title": "PyInit: Aceptar actualización",
+        "icon": "$(check)"
+      },
+      {
+        "command": "pyinit.cancelUpdate",
+        "title": "PyInit: Cancelar actualización",
+        "icon": "$(close)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "pyinit.generate",
+          "when": "explorerResourceIsFolder",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "pyinit.generate",
+          "when": "false"
+        },
+        {
+          "command": "pyinit.acceptUpdate",
+          "when": "false"
+        },
+        {
+          "command": "pyinit.cancelUpdate",
+          "when": "false"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "pyinit.acceptUpdate",
+          "when": "isInDiffEditor && pyinit.diffReview",
+          "group": "navigation"
+        },
+        {
+          "command": "pyinit.cancelUpdate",
+          "when": "isInDiffEditor && pyinit.diffReview",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/vscode": "^1.150.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "^7.1.2"
+  }
+}

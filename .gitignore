@@ -1,0 +1,15 @@
+# Node.js
+node_modules/
+
+# Rust
+target/
+
+# VSIX packages
+*.vsix
+
+# Logs
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
